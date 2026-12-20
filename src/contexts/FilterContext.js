@@ -9,9 +9,9 @@ export const FilterProvider = ({ children }) => {
   
   // Initialize filter based on mode
   const getInitialFilters = (advancedMode) => {
-    return advancedMode 
-      ? ['phrase', 'verb', 'noun'] // Advanced mode: all types selected
-      : ['verb']; // Guided mode: only verbs selected
+    // Both modes start with every word type shown. Guided mode used to show
+    // verbs only, which hid roots whose only Words are nouns (كهف).
+    return ['phrase', 'verb', 'noun'];
   };
 
   const [filterWordTypes, setFilterWordTypes] = useState(() => getInitialFilters(isAdvancedMode));
